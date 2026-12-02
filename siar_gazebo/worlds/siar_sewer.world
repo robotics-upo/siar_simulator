@@ -1,0 +1,196 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+    <world name="sewer">
+    <gravity>0 0 -9.8</gravity>
+    
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    
+    <atmosphere type='adiabatic'/>
+    
+    <physics name='default_physics' default='0' type='bullet'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+      <bullet>
+        <solver>
+          <iters>120</iters>
+        </solver>
+      </bullet>
+    </physics>
+
+        <light type="directional" name="sun">
+            <cast_shadows>1</cast_shadows>
+            <pose>0 0 10 0 0 0</pose>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+            <attenuation>
+                <range>1000</range>
+                <constant>0.9</constant>
+                <linear>0.01</linear>
+                <quadratic>0.001</quadratic>
+            </attenuation>
+            <direction>-0.5 0.1 -0.9</direction>
+        </light>
+
+        <model name="ground_plane">
+            <static>true</static>
+            <link name="link">
+                <collision name="collision">
+                <geometry>
+                    <plane>
+                    <normal>0 0 1</normal>
+                    </plane>
+                </geometry>
+                </collision>
+                <visual name="visual">
+                <geometry>
+                    <plane>
+                    <normal>0 0 1</normal>
+                    <size>100 100</size>
+                    </plane>
+                </geometry>
+                <material>
+                    <ambient>0.8 0.8 0.8 1</ambient>
+                    <diffuse>0.8 0.8 0.8 1</diffuse>
+                    <specular>0.8 0.8 0.8 1</specular>
+                </material>
+                </visual>
+            </link>
+        </model>
+
+        <include>
+          <uri>model://T130_gut30_straight_5m</uri>
+          <name>T130_gut30_straight_5m_1</name>
+          <pose>-5 0 0 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_gut30_X_5m</uri>
+          <name>T130_gut30_X_5m</name>
+          <pose>0 0 0 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_gut30_straight_5m</uri>
+          <name>T130_gut30_straight_5m_2</name>
+          <pose>5 0 0 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_gut30_Y_5m_5m</uri>
+          <name>T130_gut30_Y_5m_5m_1</name>
+          <pose>10 0 0 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_straight_5m_dark_brick</uri>
+          <name>T130_straight_5m_dark_brick_1</name>
+          <pose>15 -10 0 0 0 1.57</pose>
+        </include>
+
+        <!-- <include>
+          <uri>model://T130_T114A_gut30_K_5m_5m</uri>
+          <name>T130_T114A_gut30_K_5m_5m</name>
+          <pose>15 0 0 0 0 0</pose>
+        </include> -->
+
+        <include>
+          <uri>model://T114A_Y_5m</uri>
+          <name>T114A_Y_5m</name>
+          <pose>15 -10 0 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>model://T114A_straight_5m</uri>
+          <name>T114A_straight_5m_1</name>
+          <pose>5 -15 0 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>model://T114A_X_5m</uri>
+          <name>T114A_X_5m</name>
+          <pose>0 -15 0 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_straight_5m_dark_brick</uri>
+          <name>T130_straight_5m_dark_brick_2</name>
+          <pose>2.5 -7.5 0 0 0 1.57</pose>
+        </include>
+
+        <include>
+          <uri>model://T114A_straight_5m</uri>
+          <name>T114A_straight_5m_2</name>
+          <pose>2.5 -12.5 0 0 0 1.57</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_Y_5m_5m_dark_brick</uri>
+          <name>T130_Y_5m_5m_dark_brick</name>
+          <pose>-2.5 5.75 0 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_gut30_straight_5m</uri>
+          <name>T130_gut30_straight_5m_3</name>
+          <pose>-7.5 5.75 0 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_gut30_straight_5m</uri>
+          <name>T130_gut30_straight_5m_4</name>
+          <pose>2.5 5.75 0 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_X_5m_dark_brick</uri>
+          <name>T130_X_5m_dark_brick</name>
+          <pose>7.5 5.75 0 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_gut30_Y_5m_5m</uri>
+          <name>T130_gut30_Y_5m_5m_2</name>
+          <pose>20 5 0 0 0 -1.57</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_straight_5m_dark_brick</uri>
+          <name>T130_straight_5m_dark_brick_3</name>
+          <pose>20 5 0 0 0 1.57</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_gut30_Y_5m_5m</uri>
+          <name>T130_gut30_Y_5m_5m_3</name>
+          <pose>15 15 0 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_gut30_Y_5m_5m</uri>
+          <name>T130_gut30_Y_5m_5m_4</name>
+          <pose>10 10 0 0 0 1.57</pose>
+        </include>
+
+        <include>
+          <uri>model://T130_straight_5m_dark_brick</uri>
+          <name>T130_straight_5m_dark_brick_4</name>
+          <pose>10 6 0 0 0 1.57</pose>
+        </include>
+
+        <!-- <include>
+          <uri>model://T130_gut30_K_5m_5m</uri>
+          <name>T130_gut30_K_5m_5m</name>
+          <pose>5 10 0 0 0 0</pose>
+        </include> -->
+
+
+        <include>
+          <uri>model://siar_ramp</uri>
+          <name>ramp</name>
+          <pose>-5.84 0 0.075 0 0 3.14</pose>
+        </include>
+
+
+    </world>
+</sdf>
